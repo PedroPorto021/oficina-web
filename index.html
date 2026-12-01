@@ -65,6 +65,17 @@
 
           <!-- Botão para acessar o formulário -->
           <a href="#inscricao" class="botao-destaque"> Quero participar </a>
+
+          <!-- Botão que inicia a inscrição simulada -->
+          <button type="submit">Confirmar inscrição</button>
+
+          <!-- Toast de confirmação -->
+          <div
+            id="mensagem-inscricao"
+            class="toast-inscricao"
+            role="status"
+            aria-live="polite"
+          ></div>
         </div>
 
         <!-- Fotografia ilustrativa do banner -->
@@ -426,8 +437,8 @@
             ></textarea>
           </div>
 
-          <!-- Botão que inicia o processo de inscrição -->
-          <button type="submit">Preparar inscrição por e-mail</button>
+          <!-- Exibe a confirmação sem recarregar a página -->
+          <p id="mensagem-inscricao" role="status" aria-live="polite"></p>
         </form>
       </section>
     </main>
