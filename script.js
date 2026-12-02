@@ -3,6 +3,9 @@
 // Localiza o formulário pelo ID.
 const formulario = document.getElementById("inscricao-oficina");
 
+// Guarda o temporizador do toast.
+let temporizadorToast;
+
 // Escuta a tentativa de envio do formulário.
 formulario.addEventListener("submit", function (evento) {
   // Impede a submissão padrão do HTML.
@@ -40,20 +43,62 @@ formulario.addEventListener("submit", function (evento) {
     })
     .join(", ");
 
-  // Localiza a caixa de mensagem.
+  // Localiza o toast e o parágrafo de detalhes.
   const mensagemInscricao = document.getElementById("mensagem-inscricao");
+  const detalhes = document.getElementById("toast-detalhes");
 
-  // Monta o texto da confirmação.
-  mensagemInscricao.textContent =
-    `✅ Inscrição simulada realizada com sucesso, ${nome}! ` +
+  // Atualiza apenas os detalhes, preservando o título e o botão.
+  detalhes.textContent =
+    `${nome}, sua inscrição simulada foi realizada com sucesso. ` +
     `Turno: ${turno.value}. ` +
     `Interesses: ${listaInteresses || "Não informados"}.`;
 
-  // Ativa o toast visual.
+  // Cancela o fechamento automático anterior.
+  clearTimeout(temporizadorToast);
+
+  // Exibe o toast.
   mensagemInscricao.classList.add("ativo");
 
-  // Depois de alguns segundos, esconde novamente.
-  setTimeout(function () {
+  // Fecha automaticamente após 5 segundos.
+  temporizadorToast = setTimeout(function () {
     mensagemInscricao.classList.remove("ativo");
-  }, 4000);
+  }, 5000);
+});
+
+// Localiza o botão de fechar.
+const fecharToast = document.getElementById("fechar-toast");
+
+// Fecha a notificação ao clicar no X.
+fecharToast.addEventListener("click", function () {
+  clearTimeout(temporizadorToast);
+
+  document.getElementById("mensagem-inscricao").classList.remove("ativo");
+});
+
+/* REINICIAR A PÁGINA AO CARREGAR */
+
+// Impede a restauração automática da posição anterior.
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+// Executa quando a página é exibida.
+window.addEventListener("pageshow", function () {
+  // Limpa os dados preenchidos no formulário.
+  formulario.reset();
+
+  // Garante que o toast permaneça oculto.
+  document.getElementById("mensagem-inscricao").classList.remove("ativo");
+
+  // Remove a âncora da URL, quando possível.
+  if (window.location.hash) {
+    try {
+      history.replaceState(null, "", window.location.href.split("#")[0]);
+    } catch (erro) {
+      // Alguns navegadores restringem alterações em URLs locais.
+    }
+  }
+
+  // Retorna ao começo da página, sem animação.
+  window.scrollTo(0, 0);
 });

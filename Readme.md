@@ -2,19 +2,19 @@
 
 ### Problema: Imagem não aparecia no navegador
 
-Durante o desenvolvimento do projeto TechJovem, 
-encontrei uma dificuldade ao inserir uma imagem 
+Durante o desenvolvimento do projeto TechJovem,
+encontrei uma dificuldade ao inserir uma imagem
 utilizando a tag HTML `<img>`.
 
-Embora o código estivesse escrito corretamente, 
-a imagem não era exibida no Firefox. 
-No lugar dela, aparecia apenas o texto alternativo 
+Embora o código estivesse escrito corretamente,
+a imagem não era exibida no Firefox.
+No lugar dela, aparecia apenas o texto alternativo
 definido pelo atributo `alt`.
 
 ### 🔍 Identificação do problema
 
-Após verificar o código, identifiquei que o caminho 
-informado no atributo `src` não correspondia à 
+Após verificar o código, identifiquei que o caminho
+informado no atributo `src` não correspondia à
 localização real do arquivo de imagem.
 
 ### ✅ Solução aplicada
@@ -27,14 +27,14 @@ localização real do arquivo de imagem.
 
 ### 🧠 Aprendizado
 
-Aprendi que o atributo `src` precisa indicar corretamente 
-a localização do arquivo e que o Linux diferencia 
+Aprendi que o atributo `src` precisa indicar corretamente
+a localização do arquivo e que o Linux diferencia
 letras maiúsculas de minúsculas nos nomes dos arquivos.
 
-Também compreendi a importância do atributo `alt`, 
+Também compreendi a importância do atributo `alt`,
 que fornece uma descrição alternativa da imagem.
 
-**Resultado:** problema resolvido e imagem exibida 
+**Resultado:** problema resolvido e imagem exibida
 corretamente na página TechJovem.
 
 ## 🧪 Testes do Formulário de Inscrição — Aula 04
@@ -129,6 +129,12 @@ A atividade contribuiu para o aprendizado de HTML semântico, formulários, aces
 
 ## Aula 05 — Integração do formulário com JavaScript
 
+> **Registro histórico:** esta seção descreve a implementação
+> anterior com `mailto:` e abertura do Gmail.
+>
+> Na avaliação final, o TechJovem foi atualizado para utilizar
+> confirmação simulada diretamente na página, sem envio de e-mail.
+
 ### Objetivo
 
 Implementar uma funcionalidade no projeto TechJovem para preparar inscrições por e-mail utilizando JavaScript, sem necessidade de integração com MySQL nesta etapa.
@@ -221,3 +227,126 @@ O TechJovem agora consegue validar os campos e preparar uma inscrição por e-ma
 A atividade permitiu aplicar conhecimentos de desenvolvimento web em um projeto funcional.
 
 A integração demonstrou como HTML, CSS e JavaScript trabalham juntos e como um formulário pode preparar informações para envio por e-mail sem exigir, inicialmente, um banco de dados.
+
+---
+
+## Avaliação Final — Inscrição Simulada com JavaScript
+
+### Objetivo
+
+Adaptar o formulário do TechJovem para apresentar uma confirmação
+de inscrição simulada diretamente na página, sem recarregamento,
+envio de e-mail ou utilização de banco de dados.
+
+O projeto é acadêmico e utiliza exclusivamente dados fictícios.
+
+### Tecnologias utilizadas
+
+- HTML5: estrutura semântica e formulário.
+- CSS3: aparência, Flexbox, responsividade e animações.
+- JavaScript: eventos, validação e interação com a página.
+- Git e GitHub: controle de versões e publicação.
+
+### Funcionamento
+
+1. O visitante preenche o formulário.
+2. O navegador verifica os campos obrigatórios.
+3. O JavaScript captura o evento submit.
+4. preventDefault() impede o envio tradicional.
+5. Os dados preenchidos são consultados.
+6. textContent atualiza a mensagem de confirmação.
+7. classList.add("ativo") exibe a notificação.
+8. setTimeout() programa o fechamento automático.
+9. O botão X permite fechar a mensagem manualmente.
+
+A notificação apresenta um ícone verde, o título
+"Inscrição confirmada!" e os dados resumidos da simulação.
+
+O sistema não armazena, transmite ou confirma inscrições reais.
+
+### Testes realizados
+
+**Teste 1 — Fechamento automático**
+
+- Procedimento: realizar uma inscrição válida e não fechar a mensagem.
+- Resultado esperado: a notificação desaparece após cinco segundos.
+- Resultado obtido: APROVADO.
+
+**Teste 2 — Inscrições consecutivas**
+
+- Procedimento: realizar duas inscrições em sequência.
+- Resultado esperado: a segunda confirmação não deve ser
+  encerrada pelo temporizador da primeira.
+- Resultado obtido: APROVADO.
+
+**Teste 3 — Validação dos campos**
+
+- Procedimento: tentar confirmar com campos obrigatórios
+  vazios ou informações inválidas.
+- Resultado esperado: o navegador impede a confirmação.
+- Resultado obtido: APROVADO.
+
+**Teste 4 — Atualização da página**
+
+- Procedimento: preencher dados, rolar a página e pressionar F5.
+- Resultado esperado: retornar ao início e restaurar o formulário.
+- Resultado obtido: APROVADO.
+
+### Problemas encontrados e soluções
+
+**Problema 1 — Tag HTML excedente**
+
+Uma tag de fechamento `</div>` impedia a formatação do HTML.
+
+Solução: identificar a linha pelo relatório do Prettier,
+remover a tag excedente e executar a formatação novamente.
+
+**Problema 2 — Identificador HTML duplicado**
+
+Dois elementos utilizavam o ID `mensagem-inscricao`.
+
+Solução: remover a duplicidade e manter um único elemento
+responsável pela notificação.
+
+**Problema 3 — Confirmação aparecia no banner**
+
+O JavaScript atualizava o primeiro elemento encontrado,
+fazendo a confirmação aparecer no local errado.
+
+Solução: posicionar o toast no formulário e corrigir
+a estrutura HTML.
+
+### Melhorias implementadas
+
+- Remoção do botão duplicado no banner.
+- Notificação flutuante personalizada.
+- Ícone verde e título de confirmação.
+- Botão para fechamento manual.
+- Fechamento automático após cinco segundos.
+- Controle de temporizadores com clearTimeout().
+- Reinicialização do formulário ao atualizar a página.
+- Estilos responsivos para telas menores.
+- Respeito à preferência por movimento reduzido no CSS.
+
+### Conceitos de JavaScript praticados
+
+- const e let
+- getElementById()
+- addEventListener()
+- preventDefault()
+- reportValidity()
+- querySelector() e querySelectorAll()
+- textContent
+- classList.add() e classList.remove()
+- setTimeout() e clearTimeout()
+- reset()
+- scrollTo()
+
+### Conclusão
+
+O projeto TechJovem demonstra a integração entre HTML,
+CSS e JavaScript para construir uma página interativa.
+
+A inscrição é apenas uma simulação acadêmica. A atividade
+permitiu praticar validação, eventos, manipulação de elementos,
+testes funcionais e manutenção do código.

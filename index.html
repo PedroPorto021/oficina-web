@@ -65,17 +65,6 @@
 
           <!-- Botão para acessar o formulário -->
           <a href="#inscricao" class="botao-destaque"> Quero participar </a>
-
-          <!-- Botão que inicia a inscrição simulada -->
-          <button type="submit">Confirmar inscrição</button>
-
-          <!-- Toast de confirmação -->
-          <div
-            id="mensagem-inscricao"
-            class="toast-inscricao"
-            role="status"
-            aria-live="polite"
-          ></div>
         </div>
 
         <!-- Fotografia ilustrativa do banner -->
@@ -437,8 +426,36 @@
             ></textarea>
           </div>
 
-          <!-- Exibe a confirmação sem recarregar a página -->
-          <p id="mensagem-inscricao" role="status" aria-live="polite"></p>
+          <!-- Botão de envio da inscrição simulada -->
+          <button type="submit">Confirmar inscrição</button>
+
+          <!-- Toast de confirmação da inscrição -->
+          <div
+            id="mensagem-inscricao"
+            class="toast-inscricao"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            <!-- Ícone visual de sucesso -->
+            <span class="toast-icone" aria-hidden="true">✓</span>
+
+            <!-- Conteúdo da notificação -->
+            <div class="toast-conteudo">
+              <strong>Inscrição confirmada!</strong>
+              <p id="toast-detalhes"></p>
+            </div>
+
+            <!-- Botão para fechar a notificação -->
+            <button
+              type="button"
+              id="fechar-toast"
+              class="toast-fechar"
+              aria-label="Fechar notificação"
+            >
+              ×
+            </button>
+          </div>
         </form>
       </section>
     </main>

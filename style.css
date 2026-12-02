@@ -342,44 +342,120 @@ footer {
     grid-template-columns: 1fr;
   }
 }
-/* ========================================
-   TOAST DE CONFIRMAÇÃO DA INSCRIÇÃO
-   ======================================== */
+
+/* TOAST — CONFIRMAÇÃO DA INSCRIÇÃO */
 
 .toast-inscricao {
-  position: fixed; /* fica flutuando na tela */
-  right: 20px; /* distância da direita */
-  bottom: 20px; /* distância de baixo */
-  max-width: 320px; /* largura máxima */
-  padding: 16px 20px; /* espaço interno */
-  background-color: #1d4ed8; /* azul */
-  color: white; /* texto branco */
-  border-radius: 14px; /* cantos arredondados */
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* sombra */
-  font-size: 16px;
-  line-height: 1.5;
-  opacity: 0; /* começa invisível */
-  transform: translateY(30px); /* começa um pouco abaixo */
-  pointer-events: none; /* não atrapalha cliques */
+  position: fixed; /* Flutua na tela */
+  right: 20px;
+  bottom: 20px;
+  z-index: 9999;
+
+  display: flex; /* Organiza ícone, texto e botão */
+  align-items: flex-start;
+  gap: 12px;
+
+  width: min(380px, calc(100vw - 40px));
+  box-sizing: border-box;
+  padding: 18px;
+
+  background-color: #173b72;
+  color: white;
+  border: 1px solid #3b67a1;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px);
+
   transition:
-    opacity 0.4s ease,
-    transform 0.4s ease; /* animação suave */
-  z-index: 9999; /* fica por cima dos outros elementos */
+    opacity 0.35s ease,
+    transform 0.35s ease,
+    visibility 0.35s ease;
 }
 
-/* Estado visível */
+/* Estado visível da notificação */
 .toast-inscricao.ativo {
   opacity: 1;
-  transform: translateY(0); /* sobe para a posição final */
+  visibility: visible;
+  transform: translateY(0);
 }
 
-/* Responsividade no celular */
+/* Ícone verde */
+.toast-icone {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+
+  background-color: #dcfce7;
+  color: #166534;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Conteúdo da mensagem */
+.toast-conteudo {
+  flex: 1;
+  min-width: 0;
+}
+
+.toast-conteudo strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 17px;
+}
+
+.toast-conteudo p {
+  margin: 0;
+  color: #e0ecff;
+  font-size: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Botão para fechar */
+.toast-fechar {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+
+  background: transparent;
+  color: white;
+  border: none;
+  border-radius: 6px;
+
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.toast-fechar:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+.toast-fechar:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Adaptação para celulares */
 @media (max-width: 600px) {
   .toast-inscricao {
     right: 12px;
-    left: 12px;
     bottom: 12px;
-    max-width: none;
-    font-size: 15px;
+    width: calc(100vw - 24px);
+  }
+}
+
+/* Respeita preferência por menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  .toast-inscricao {
+    transition: none;
+    transform: none;
   }
 }
